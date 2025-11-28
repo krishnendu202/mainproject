@@ -1,0 +1,127 @@
+{% block content %}
+<div class="flex min-h-screen bg-gray-100">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gradient-to-r from-blue-500 to-blue-700 text-white p-6 shadow-xl rounded-r-lg">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold">🎓 Student Panel</h2>
+            <!-- Logout Button -->
+            <main class="flex-1 p-8 relative">
+                <div class="absolute top-6 right-8 z-50">
+                    <a href="{% url 'student_feedback' reg_no=student.reg_no %}" 
+                       class="bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg hover:bg-red-700 transition">
+                        <i class="fas fa-sign-out-alt"></i> Logout 
+                    </a>
+                </div>
+            </main>
+            
+
+        </div>
+        <nav>
+            <ul class="space-y-4">
+                <li>
+                    <a href="{% url 'student_dashboard' reg_no=student.reg_no %}" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-blue-600 hover:bg-blue-800 transition">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'target' reg_no=student.reg_no %}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-600 transition">
+                        <i class="fas fa-bullseye"></i> Target
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'view_subjects' reg_no=student.reg_no %}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-600 transition">
+                        <i class="fas fa-book"></i> View Subjects
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'view_attendenceforstu' reg_no=student.reg_no %}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-600 transition">
+                        <i class="fas fa-calendar-check"></i> View Attendance
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 relative">
+
+        <!-- Logout Button -->
+        
+
+        <!-- Header -->
+        <div class="mb-6">
+            <h1 class="text-3xl font-extrabold text-blue-700">📊 Student Dashboard</h1>
+            <p class="text-lg text-gray-600">Welcome, <strong>{{ student.name }}</strong></p>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Student Info Card -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                <h3 class="text-xl font-bold text-blue-700">📚 Student Information</h3>
+                <p class="mt-2"><strong>🎓 Roll No:</strong> {{ student.reg_no }}</p>
+                <p><strong>🏛 Branch:</strong> {{ student.branch }}</p>
+                <p><strong>📅 Year of Joining:</strong> {{ student.year_of_joining }}</p>
+                <p><strong>📞 Phone No:</strong> {{ student.phone_no }}</p>
+            </div>
+
+            <!-- Attendance Overview Card -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                <h3 class="text-xl font-bold text-green-700">📊 Attendance Overview</h3>
+                <p class="mt-2"><strong>📅 Total Classes:</strong> {{ total_classes }}</p>
+                <p><strong>✅ Classes Attended:</strong> {{ attended_classes }}</p>
+                <p><strong>📉 Attendance Percentage:</strong> 
+                    <span class="{% if attendance_percentage >= 75 %}text-green-600{% else %}text-red-600{% endif %}">
+                        {{ attendance_percentage }}%
+                    </span>
+                </p>
+                <a href="{% url 'view_attendenceforstu' reg_no=student.reg_no %}" class="mt-4 inline-block px-6 py-3 bg-yellow-500 text-white font-semibold rounded-lg shadow-md hover:bg-yellow-600 transition">
+                    View Detailed Attendance
+                </a>
+            </div>
+
+            <!-- Target Attendance Card -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                <h3 class="text-xl font-bold text-orange-700">🎯 Target Attendance</h3>
+                <p class="mt-2"><strong>🏆 Target:</strong> 75%</p>
+                
+                {% if attendance_percentage < 75 %}
+                    <p><strong>📈 Classes Needed to Reach Target:</strong> 
+                        <span class="text-red-600 font-bold">{{ classes_needed }}</span>
+                    </p>
+                {% else %}
+                    <p class="text-green-600">✅ You have met the attendance target!</p>
+                {% endif %}
+                <a href="{% url 'target' reg_no=student.reg_no %}" class="mt-4 inline-block px-6 py-3 bg-yellow-500 text-white font-semibold rounded-lg shadow-md hover:bg-yellow-600 transition">
+                    Target
+                </a>
+            </div>
+
+            <!-- Subjects Card -->
+            <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition">
+                <h3 class="text-xl font-bold text-purple-700">📑 Subjects</h3>
+                <ul class="mt-2">
+                    <a href="{% url 'view_subjects' reg_no=student.reg_no %}" class="mt-4 inline-block px-6 py-3 bg-yellow-500 text-white font-semibold rounded-lg shadow-md hover:bg-yellow-600 transition">
+                        View subjects
+                    </a>
+                </ul>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+{% endblock %}
+
+<!-- Custom Styles -->
+<style>
+    .hover\:shadow-xl:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<!-- Linking Tailwind CSS & Font Awesome -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">

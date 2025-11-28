@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Subjects</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+        }
+        .card-custom {
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .overview-card {
+            background: #e9ecef;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .subject-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        .progress {
+            height: 8px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-4">
+    <div class="text-center">
+        <h3 class="fw-bold text-dark">{{ student.name }}'s Attendance Overview</h3>
+    </div>
+
+    <!-- Attendance Overview Section -->
+    <div class="overview-card mt-3">
+        <div class="row">
+            <div class="col">
+                <h4 class="text-primary fw-bold">{{ total_classes }}</h4>
+                <p class="text-muted">Total Classes</p>
+            </div>
+            <div class="col">
+                <h4 class="text-success fw-bold">{{ attended_classes }}</h4>
+                <p class="text-muted">Present</p>
+            </div>
+            <div class="col">
+                <h4 class="text-danger fw-bold">{{ absent_classes }}</h4>
+                <p class="text-muted">Absent</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subject Wise Attendance -->
+    <h4 class="mt-4 text-dark fw-bold">Subject Wise</h4>
+    {% for subject in subject_data %}
+    <div class="subject-card shadow-sm">
+        <h5 class="fw-semibold text-dark">{{ subject.name }}</h5>
+        <p class="text-muted">{{ subject.attended }}/{{ subject.total }} <span class="fw-bold">({{ subject.percentage }}%)</span></p>
+        
+        <!-- Progress Bar -->
+        <div class="progress">
+            <div class="progress-bar bg-success" role="progressbar" 
+                 style="width: {{ subject.percentage }}%;" 
+                 aria-valuenow="{{ subject.percentage }}" 
+                 aria-valuemin="0" 
+                 aria-valuemax="100">
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-muted text-center">No subjects available.</p>
+    {% endfor %}
+</div>
+
+<!-- Bootstrap JS (Optional, for interactive elements) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

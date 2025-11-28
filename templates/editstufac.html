@@ -1,0 +1,40 @@
+{% extends "faculty_dashboard.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center text-primary">✏️ Edit Student</h2>
+        <p class="text-center text-muted">Update student details below.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label fw-bold">👤 Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">🆔 Registration No</label>
+                {{ form.reg_no }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">📧 Email</label>
+                {{ form.email }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">📞 Phone</label>
+                {{ form.phone_no }}
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">✅ Save Changes</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a href="{% url 'faculty_manage_students' %}" class="btn btn-secondary">🔙 Back to Student List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

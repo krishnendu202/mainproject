@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'images/b11.jpg' %}") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 380px;
+            text-align: center;
+        }
+
+        .register-container h1 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 10px;
+            background-color: #5c6bc0;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-register:hover {
+            background-color: #3f51b5;
+        }
+
+        .login-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #5c6bc0;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1><i class="fa fa-user-plus"></i> Register</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="username"><i class="fa fa-user"></i> Username:</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fa fa-lock"></i> Password:</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Enter a strong password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name"><i class="fa fa-id-card"></i> Name:</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="reg_no"><i class="fa fa-address-card"></i> Registration Number:</label>
+                <input type="text" id="reg_no" name="reg_no" class="form-control" placeholder="Enter your registration number" required>
+            </div>
+
+            <div class="form-group">
+                <label for="branchSelect">Select Branch:</label>
+                <select id="branchSelect" name="branch" class="form-control" onchange="filterStudents()">
+                    <option value="">Select Branch</option>
+                    <option value="MCA S1">MCA Semester 1</option>
+                    <option value="MCA S2">MCA Semester 3</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="year_of_joining"><i class="fa fa-calendar"></i> Year of Joining:</label>
+                <input type="number" id="year_of_joining" name="year_of_joining" class="form-control" placeholder="Enter year of joining" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email"><i class="fa fa-envelope"></i> Email:</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone_no"><i class="fa fa-phone"></i> Phone Number:</label>
+                <input type="tel" id="phone_no" name="phone_no" class="form-control" placeholder="Enter your phone number" required>
+            </div>
+
+            <button type="submit" class="btn-register"><i class="fa fa-user-check"></i> Register</button>
+
+            <div class="login-link">
+                <p>Already have an account? <a href="{% url 'login_student' %}">Login</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

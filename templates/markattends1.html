@@ -1,0 +1,142 @@
+{% extends "faculty_dashboard.html" %}
+
+{% block content %}
+<div class="container mt-5 py-5 px-4 shadow-lg rounded bg-white">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">📝 Mark Attendance - MCA S1</h2>
+        <p class="text-muted fs-5">Select a date, subject, and hour to mark attendance for MCA S1 students.</p>
+    </div>
+
+    <!-- Attendance Form -->
+    <form method="POST" action="{% url 'markattends1' %}">
+        {% csrf_token %}
+
+        <div class="row g-4 mb-4">
+            <!-- Date Selection -->
+            <div class="col-md-12 mb-4 text-center">
+                <label for="attendance-date" class="fw-bold text-dark d-block mb-2">📅 Select Date:</label>
+                <input type="date" id="attendance-date" name="attendance_date" class="form-control shadow-sm border-primary w-50 mx-auto" required>
+            </div>
+
+            <!-- Subject Selection -->
+            <div class="col-md-12 mb-4 text-center">
+                <label for="subject-select" class="fw-bold text-dark d-block mb-2">📚 Select Subject:</label>
+                <select id="subject-select" class="form-select shadow-sm border-primary w-50 mx-auto" name="subject_name" required>
+                    <option value="">-- Select Subject --</option>
+                    {% for subject in subjects %}
+                        <option value="{{ subject.name }}">{{ subject.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Hour Selection -->
+            <div class="col-md-12 mb-4 text-center">
+                <label for="hour-select" class="fw-bold text-dark d-block mb-2">🕒 Select Hour:</label>
+                <select id="hour-select" class="form-select shadow-sm border-primary w-50 mx-auto" name="hour_no" required>
+                    <option value="">-- Select Hour --</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Attendance List -->
+        <div class="card mt-5 shadow-lg border-0 rounded-3 attendance-box">
+            <div class="card-body p-4">
+                <h4 class="card-title text-center text-primary fw-bold mb-4">📋 Attendance List</h4>
+                <div class="table-responsive">
+                    <table class="table table-hover text-center align-middle rounded-3">
+                        <thead class="table-dark text-white">
+                            <tr>
+                                <th>👤 Student Name</th>
+                                <th>🆔 Registration No</th>
+                                <th>📅 Attendance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                                <tr>
+                                    <td class="fw-semibold">{{ student.name }}</td>
+                                    <td>{{ student.reg_no }}</td>
+                                    <td>
+                                        <select name="attendance_{{ student.reg_no }}" class="form-select shadow-sm border-primary">
+                                            <option value="Present">✅ Present</option>
+                                            <option value="Absent">❌ Absent</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-danger fw-bold fs-5">
+                                        No students found for MCA S1.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg shadow-sm px-5 py-3 rounded-pill btn-hover">Submit Attendance</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- 🎨 Custom Styling -->
+<style>
+    body {
+        background: linear-gradient(to right, #eef2f7, #ffffff);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+        max-width: 1100px;
+    }
+
+    .table th, .table td {
+        padding: 16px;
+        font-size: 1rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.1);
+        transition: background 0.3s ease-in-out;
+    }
+
+    .form-select, .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .form-select:focus, .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-primary {
+        font-size: 1.2rem;
+        padding: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease-in-out;
+        border-radius: 10px;
+    }
+
+    .btn-hover:hover {
+        transform: scale(1.07);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .attendance-box {
+        background-color: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+</style>
+{% endblock %}

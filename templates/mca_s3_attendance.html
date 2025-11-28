@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - MCA Semester 3</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #f4f4f4; margin: 20px; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; background: #fff; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: center; }
+        th { background: #28a745; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        tr:hover { background: #f1f1f1; }
+        .debug { color: red; font-weight: bold; margin: 10px 0; }
+        .report-buttons { margin: 20px 0; }
+        .report-buttons form { display: inline-block; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <h2>MCA Semester 3 - Attendance</h2>
+
+    <!-- Debugging Info -->
+    <p class="debug">Debug: Total records - {% if attendance_records %}{{ attendance_records|length }}{% else %}0{% endif %}</p>
+
+    <!-- Attendance Report Buttons -->
+    <div class="report-buttons">
+        <form action="{% url 'generate_attendance_report' %}" method="GET">
+            <button type="submit">Download PDF Report</button>
+        </form>
+
+        <form action="{% url 'generate_attendance_excel' %}" method="GET">
+            <button type="submit">Download Excel Report</button>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Subject</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in attendance_records %}
+                <tr>
+                    <td>{{ record.student.name }}</td>
+                    <td>{{ record.subject.name }}</td>
+                    <td>{{ record.date|date:"Y-m-d" }}</td>
+                    <td>{{ record.status }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">No attendance records found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

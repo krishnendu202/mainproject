@@ -1,0 +1,129 @@
+{% extends "faculty_dashboard.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center">
+        <h2 class="fw-bold text-dark py-3 rounded shadow-sm bg-light">📚 Manage Students</h2>
+        <p class="text-muted fs-5">Effortlessly view, edit, and manage registered students.</p>
+    </div>
+
+    <!-- MCA S1 Section -->
+    <div class="card mt-5 shadow-sm border-0">
+        <div class="card-header bg-success text-white text-center fw-bold">📖 MCA Semester 1</div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped text-center align-middle">
+                    <thead class="bg-success text-white">
+                        <tr>
+                            <th>👤 Name</th>
+                            <th>🆔 Reg No</th>
+                            <th>📧 Email</th>
+                            <th>📞 Phone</th>
+                            <th>⚙️ Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in mca_s1_students %}
+                            <tr>
+                                <td class="fw-semibold">{{ student.name }}</td>
+                                <td>{{ student.reg_no }}</td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.phone_no }}</td>
+                                <td>
+                                    <!--a href="{% url 'editstufac' student.id %}" class="btn btn-sm btn-outline-primary">✏️ Edit</a-->
+                                    <a href="{% url 'delete_student_faculty' student.id %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?');">🗑️ Delete</a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-danger fw-bold fs-5">No students found.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MCA S3 Section -->
+    <div class="card mt-5 shadow-sm border-0">
+        <div class="card-header bg-primary text-white text-center fw-bold">📘 MCA Semester 3</div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped text-center align-middle">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th>👤 Name</th>
+                            <th>🆔 Reg No</th>
+                            <th>📧 Email</th>
+                            <th>📞 Phone</th>
+                            <th>⚙️ Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in mca_s3_students %}
+                            <tr>
+                                <td class="fw-semibold">{{ student.name }}</td>
+                                <td>{{ student.reg_no }}</td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.phone_no }}</td>
+                                <td>
+                                    <!--a href="{% url 'editstufac' student.id %}" class="btn btn-sm btn-outline-primary">✏️ Edit</a-->
+                                    <a href="{% url 'delete_student_faculty' student.id %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?');">🗑️ Delete</a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-danger fw-bold fs-5">No students found.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Styling -->
+<style>
+    body {
+        background: #f8f9fa;
+    }
+
+    .card {
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+
+    .table-bordered th, .table-bordered td {
+        padding: 12px;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-sm {
+        font-size: 0.9rem;
+        font-weight: bold;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: white;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+    }
+</style>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Profile Information</h1>
+
+  {% if admin %}
+    <p><strong>Username:</strong> {{ admin.user.username }}</p>
+    <p><strong>Email:</strong> {{ admin.user.email }}</p>
+    <p><strong>Name:</strong> {{ admin.user.first_name }}</p>
+    <p><strong>Faculty ID:</strong> {{ admin.faculty_id }}</p>
+    <p><strong>Phone:</strong> {{ admin.phone }}</p>
+    <p><strong>Bio:</strong> {{ admin.user.profile.bio }}</p> <!-- Example bio if it's available -->
+    <!-- Add other fields as necessary -->
+
+    <!-- Button to edit profile -->
+    <a href="{% url 'edit_profile' %}" class="btn btn-primary">Edit Profile</a>
+  {% else %}
+    <p>No profile information available.</p>
+  {% endif %}
+{% endblock %}

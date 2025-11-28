@@ -1,0 +1,194 @@
+{% extends "faculty_dashboard.html" %}
+
+{% block content %}
+<div class="container-fluid py-4 px-5">
+
+    <!-- 📌 Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white shadow rounded-lg">
+        <div>
+            <h2 class="fw-bold text-dark">📊 Attendance Records</h2>
+            <p class="text-muted fs-6">Filter attendance by branch, subject, and date.</p>
+        </div>
+    </div>
+
+    <!-- 🎯 Filters Section -->
+    <div class="card border-0 shadow-sm p-4 mb-4 rounded-lg bg-white">
+        <form method="GET">
+            <div class="row g-4">
+
+                <!-- 🔹 Branch Selection -->
+                <div class="col-md-3">
+                    <label class="fw-semibold text-dark">📚 Branch</label>
+                    <select id="branch" name="branch" class="form-select shadow-sm rounded-lg" required>
+                        <option value="">-- Select Branch --</option>
+                        <option value="MCA S1" {% if branch == "MCA S1" %}selected{% endif %}>MCA S1</option>
+                        <option value="MCA S3" {% if branch == "MCA S3" %}selected{% endif %}>MCA S3</option>
+                    </select>
+                </div>
+
+                <!-- 🔹 Subject Selection -->
+                <div class="col-md-3">
+                    <label class="fw-semibold text-dark">📘 Subject</label>
+                    <select id="subject" name="subject" class="form-select shadow-sm rounded-lg" required>
+                        <option value="">-- Select Subject --</option>
+                        {% for subject in subjects %}
+                            <option value="{{ subject.name }}" {% if subject.name == request.GET.subject %}selected{% endif %}>
+                                {{ subject.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- 🔹 Date Selection -->
+                <div class="col-md-3">
+                    <label class="fw-semibold text-dark">📅 Date</label>
+                    <input type="date" name="date" class="form-control shadow-sm rounded-lg" value="{{ request.GET.date }}">
+                </div>
+
+                <!-- 🔍 Search Button -->
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold shadow-lg">🔍 Search</button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <!-- 📌 Attendance Records Table -->
+    <div class="card shadow-lg p-4 bg-white rounded-lg">
+        {% if attendance_records %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center shadow-sm rounded-lg">
+                    <thead class="table-dark text-white">
+                        <tr>
+                            <th>👤 Student Name</th>
+                            <th>📚 Subject</th>
+                            <th>📅 Date</th>
+                            <th>🕒 Hour</th>
+                            <th>✅ Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in attendance_records %}
+                            <tr class="{% if record.status == 'Absent' %}table-danger fw-bold text-dark fade-effect{% endif %}">
+                                <td class="fw-semibold">{{ record.student.name }}</td>
+                                <td class="fw-semibold">{{ record.subject.name }}</td>
+                                <td>{{ record.date }}</td>
+                                <td>{{ record.hour_no }}</td>
+                                <td>
+                                    {% if record.status == 'Present' %}
+                                        <span class="badge bg-success p-2">✅ Present</span>
+                                    {% else %}
+                                        <span class="badge bg-danger p-2 fw-bold">❌ Absent</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-center text-danger fw-bold mt-4 fs-5">⚠ No attendance records found.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 📌 Custom Styling -->
+<style>
+    body {
+        background: #f4f7fc;
+    }
+
+    .container-fluid {
+        max-width: 1300px;
+    }
+
+    /* ✅ Page Header */
+    .bg-white.shadow {
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2rem;
+        color: #343a40;
+    }
+
+    .fw-bold {
+        font-weight: 700;
+    }
+
+    /* 🎯 Filter Section */
+    .card {
+        border-radius: 12px;
+        background: #ffffff;
+    }
+
+    .form-select, .form-control {
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .form-select:focus, .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-primary {
+        font-size: 1rem;
+        padding: 12px;
+        font-weight: 600;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 📌 Table Styling */
+    .table {
+        border-radius: 10px;
+    }
+
+    .table thead {
+        background: #343a40;
+        color: white;
+        font-size: 1.1rem;
+    }
+
+    .table td, .table th {
+        padding: 16px;
+        vertical-align: middle;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+        transition: background-color 0.3s ease-in-out;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(0, 0, 0, 0.03);
+    }
+
+    .table-danger {
+        background: rgba(255, 0, 0, 0.15) !important;
+        font-weight: bold;
+    }
+
+    .fade-effect {
+        animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+        0% { background-color: rgba(255, 0, 0, 0.15); }
+        100% { background-color: rgba(255, 0, 0, 0.3); }
+    }
+
+</style>
+
+{% endblock %}

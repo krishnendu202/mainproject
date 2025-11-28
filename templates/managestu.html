@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students & Subjects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        .branch-btn {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            width: 50%;
+            padding: 10px;
+            margin: 10px auto;
+            display: block;
+            font-size: 16px;
+            text-align: center;
+            text-decoration: none;
+            line-height: 40px;
+        }
+        .branch-btn:hover {
+            background-color: #218838;
+        }
+        .link-btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #008CBA;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+        }
+        .link-btn:hover {
+            background-color: #005f73;
+        }
+        /* Subject Management */
+        .subject-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .subject-container h3 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .subject-container form {
+            text-align: center;
+        }
+        .subject-container input {
+            padding: 10px;
+            width: 80%;
+            max-width: 300px;
+            margin: 10px auto;
+            display: block;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .subject-container button {
+            background: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .subject-container button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Manage Students & Subjects</h1>
+
+    <!-- View MCA S1 Students -->
+    <a href="{% url 'mca_s1_students' %}" class="branch-btn">View MCA S1 Students</a>
+
+    <!-- View MCA S3 Students -->
+    <a href="{% url 'mca_s3_students' %}" class="branch-btn">View MCA S3 Students</a>
+
+    <h2>Attendance</h2>
+
+    <!-- View MCA S1 Attendance -->
+    <a href="{% url 'mca_s1_attendance' %}" class="branch-btn">View MCA S1 Attendance</a>
+
+    <!-- View MCA S3 Attendance -->
+    <a href="{% url 'mca_s3_attendance' %}" class="branch-btn">View MCA S3 Attendance</a>
+
+    <!-- MCA S1 Subject Management -->
+    <div class="subject-container">
+        <h3>📖 Manage Subjects - MCA Semester 1</h3>
+        <form method="POST" action="{% url 'add_subject_s1' %}">
+            {% csrf_token %}
+            <input type="text" name="subject_name" placeholder="Enter Subject Name" required>
+            <button type="submit">Add Subject</button>
+        </form>
+    </div>
+
+    <!-- MCA S3 Subject Management -->
+
+<div class="subject-container">
+    <h3>📘 Manage Subjects - MCA Semester 3</h3>
+    <form method="POST" action="{% url 'add_subject_s3' %}">
+        {% csrf_token %}
+        <input type="text" name="subject_name" placeholder="Enter Subject Name" required>
+        <button type="submit">Add Subject</button>
+    </form>
+</div>
+
+
+    <!-- Back to Dashboard -->
+    <a href="{% url 'admin_dashboard' %}" class="link-btn">Back to Dashboard</a>
+
+</body>
+</html>

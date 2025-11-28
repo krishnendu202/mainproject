@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Attendance Management System</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: #333;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        nav a:hover {
+            background-color: #575757;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stats-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            flex: 1 1 calc(33.333% - 20px);
+            text-align: center;
+        }
+
+        .stats-card h2 {
+            font-size: 24px;
+            color: #4CAF50;
+        }
+
+        .stats-card p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .actions-container {
+            margin-top: 40px;
+        }
+
+        .actions-container h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .actions-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            flex: 1 1 calc(33.333% - 20px);
+            transition: background-color 0.3s ease;
+        }
+
+        .action-button:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+    </header>
+
+    <nav>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/attendance">Manage Attendance</a>
+        <a href="/admin/reports">Reports</a>
+        <a href="/admin/users">User Management</a>
+        <a href="/admin/settings">Settings</a>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Welcome, Admin!</h1>
+            <p>Here's an overview of your Attendance Management System.</p>
+        </div>
+
+        <!-- Stats Section -->
+        <section class="stats-container">
+            <div class="stats-card">
+                <h2>{{ total_users }}</h2>
+                <p>Total Users</p>
+            </div>
+            <div class="stats-card">
+                <h2>{{ average_attendance_rate }}%</h2>
+                <p>Average Attendance Rate</p>
+            </div>
+            <div class="stats-card">
+                <h2>{{ pending_approvals }}</h2>
+                <p>Pending Approvals</p>
+            </div>
+        </section>
+
+        <!-- Actions Section -->
+        <section class="actions-container">
+            <h2>Quick Actions</h2>
+            <div class="actions-grid">
+                <a href="/admin/attendance" class="action-button">Mark Attendance</a>
+                <a href="/admin/reports" class="action-button">Generate Reports</a>
+                <a href="/admin/users" class="action-button">Manage Users</a>
+                <a href="/admin/settings" class="action-button">System Settings</a>
+                <a href="/admin/logs" class="action-button">View Logs</a>
+                <a href="/admin/help" class="action-button">Help & Support</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Attendance Management System. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>

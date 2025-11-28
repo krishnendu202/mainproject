@@ -1,0 +1,40 @@
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary">✏️ Edit Student</h2>
+    <form method="POST" class="mt-4">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">👤 Name</label>
+            <input type="text" name="name" value="{{ student.name }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">🆔 Registration No</label>
+            <input type="text" name="reg_no" value="{{ student.reg_no }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">📚 Branch</label>
+            <select name="branch" class="form-select">
+                <option value="MCA S1" {% if student.branch == "MCA S1" %}selected{% endif %}>MCA S1</option>
+                <option value="MCA S3" {% if student.branch == "MCA S3" %}selected{% endif %}>MCA S3</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">📅 Year of Joining</label>
+            <input type="number" name="year_of_joining" value="{{ student.year_of_joining }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">📧 Email</label>
+            <input type="email" name="email" value="{{ student.email }}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">📞 Phone</label>
+            <input type="text" name="phone_no" value="{{ student.phone_no }}" class="form-control" required>
+        </div>
+        <div class="text-center">
+            <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+            <a href="{% url 'manage_students' %}" class="btn btn-secondary">🔙 Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

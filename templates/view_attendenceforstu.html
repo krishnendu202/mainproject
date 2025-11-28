@@ -1,0 +1,160 @@
+{% extends "student_dashboard.html" %}
+
+{% block content %}
+<div class="container-fluid py-4 px-5">
+
+    <!-- 📌 Page Header -->
+    <!--div class="d-flex justify-content-between align-items-center mb-4 p-4 bg-white shadow rounded-lg header-gradient">
+        <div>
+            <h2 class="fw-bold text-dark">📊 Attendance Records</h2>
+            <p class="text-muted fs-5">Track your attendance details effortlessly.</p>
+        </div>
+        <div class="icon-container text-primary">
+            <i class="fas fa-calendar-check fa-3x"></i>
+        </div>
+    </div-->
+
+    <!-- Attendance Overview Card -->
+    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition mb-4">
+        <h3 class="text-xl font-bold text-green-700">📊 Attendance Record</h3>
+        <p class="mt-2"><strong>📅 Total Classes:</strong> {{ total_classes }}</p>
+        <p><strong>✅ Classes Attended:</strong> {{ attended_classes }}</p>
+        <p><strong>📉 Attendance Percentage:</strong> <span class="{% if attendance_percentage >= 75 %}text-green-600{% else %}text-red-600{% endif %}">{{ attendance_percentage }}%</span></p>
+    
+    </div>
+
+    <!-- 🎯 Filters Section -->
+    <div class="card border-0 shadow-sm p-4 mb-4 rounded-lg bg-white">
+        <form method="GET">
+            <div class="row g-4 align-items-end">
+                <!-- 🔹 Subject Selection -->
+                <div class="col-md-4">
+                    <label class="fw-semibold text-dark">📘 Subject</label>
+                    <select id="subject" name="subject" class="form-select shadow-sm rounded-lg">
+                        <option value="">-- Select Subject --</option>
+                        {% for subject in subjects %}
+                            <option value="{{ subject.name }}" {% if subject.name == selected_subject %}selected{% endif %}>
+                                {{ subject.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- 🔹 Date Selection -->
+                <div class="col-md-4">
+                    <label class="fw-semibold text-dark">📅 Date</label>
+                    <input type="date" name="date" class="form-control shadow-sm rounded-lg" value="{{ selected_date }}">
+                </div>
+
+                <!-- 🔍 Search Button -->
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100 fw-bold shadow-lg">🔍 Search</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- 📌 Attendance Records Table -->
+    <div class="card shadow-lg p-4 bg-white rounded-lg">
+        {% if attendance_records %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center shadow-sm rounded-lg">
+                    <thead class="table-header-gradient text-white">
+                        <tr>
+                            <th>📚 Subject</th>
+                            <th>📅 Date</th>
+                            <th>🕒 Hour</th>
+                            <th>✅ Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in attendance_records %}
+                            <tr class="{% if record.status == 'Absent' %}table-danger fw-bold text-dark fade-effect{% endif %}">
+                                <td class="fw-semibold">{{ record.subject.name }}</td>
+                                <td>{{ record.date }}</td>
+                                <td>{{ record.hour_no }}</td>
+                                <td>
+                                    {% if record.status == 'Present' %}
+                                        <span class="badge bg-success p-2">✅ Present</span>
+                                    {% else %}
+                                        <span class="badge bg-danger p-2 fw-bold">❌ Absent</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-center text-danger fw-bold mt-4 fs-5">⚠ No attendance records found.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- 📌 Custom Styling -->
+<style>
+    body {
+        background: #f4f7fc;
+    }
+
+    .container-fluid {
+        max-width: 1300px;
+    }
+
+    /* ✅ Page Header */
+    .header-gradient {
+        background: linear-gradient(to right, #ffffff, #f8f9fa);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2rem;
+        color: #343a40;
+    }
+
+    .icon-container {
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(0, 123, 255, 0.1);
+    }
+
+    /* 🎯 Table Styling */
+    .table {
+        border-radius: 10px;
+    }
+
+    .table-header-gradient {
+        background: linear-gradient(to right, #007bff, #6610f2);
+        color: white;
+        font-size: 1.1rem;
+    }
+
+    .table td, .table th {
+        padding: 16px;
+        vertical-align: middle;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.1);
+        transition: background-color 0.3s ease-in-out;
+    }
+
+    .table-danger {
+        background: rgba(255, 0, 0, 0.15) !important;
+        font-weight: bold;
+    }
+
+    .fade-effect {
+        animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+        0% { background-color: rgba(255, 0, 0, 0.15); }
+        100% { background-color: rgba(255, 0, 0, 0.3); }
+    }
+</style>
+
+{% endblock %}

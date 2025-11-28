@@ -1,0 +1,25 @@
+
+{% block content %}
+<div class="d-flex">
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h3>🎓 Student Panel</h3>
+        </div>
+        <ul class="nav flex-column">
+            <li><a href="{% url 'student_dashboard' reg_no=student.reg_no %}"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="{% url 'view_attendenceforstu' reg_no=student.reg_no %}"><i class="fas fa-calendar-check"></i> View Attendance</a></li>
+            <li><a href="{% url 'view_subjects' reg_no=student.reg_no %}"><i class="fas fa-book"></i> View Subjects</a></li>
+            <li><a href="{% url 'update_profile' reg_no=student.reg_no %}"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+            <li><a href="{% url 'logout_student' %}" class="logout active"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <div class="header">
+            <h2>🚪 Logout</h2>
+            <p>Are you sure you want to log out?</p>
+            <a href="{% url 'logout_student' %}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

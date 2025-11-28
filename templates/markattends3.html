@@ -1,0 +1,171 @@
+{% extends "faculty_dashboard.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center">
+        <h2 class="fw-bold text-primary">📝 Mark Attendance - MCA S3</h2>
+        <p class="text-muted fs-5 mb-4">Select a date, subject, and hour to mark attendance for MCA S3 students.</p>
+    </div>
+
+    <!-- Attendance Form -->
+    <form method="POST" action="{% url 'markattends3' %}">
+        {% csrf_token %}
+
+        <!-- Date Selection -->
+        <div class="form-group text-center mt-4">
+            <label for="attendance-date" class="fw-bold fs-5 text-dark">📅 Select Date:</label>
+            <input type="date" id="attendance-date" name="attendance_date" class="form-control w-50 mx-auto shadow-sm border-primary" required>
+        </div>
+
+        <!-- Subject Selection -->
+        <div class="form-group text-center mt-4">
+            <label for="subject-select" class="fw-bold fs-5 text-dark">📚 Select Subject:</label>
+            <select id="subject-select" class="form-select w-50 mx-auto shadow-sm border-primary" name="subject_name" required>
+                <option value="">-- Select Subject --</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject.name }}">{{ subject.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Hour Selection -->
+        <div class="form-group text-center mt-4">
+            <label for="hour-select" class="fw-bold fs-5 text-dark">⏰ Select Hour:</label>
+            <select id="hour-select" class="form-select w-50 mx-auto shadow-sm border-primary" name="hour_no" required>
+                <option value="">-- Select Hour --</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+            </select>
+        </div>
+
+        <!-- Attendance List -->
+        <div class="card mt-4 shadow-lg attendance-box border-light">
+            <div class="card-body p-4">
+                <h4 class="card-title text-center text-primary fw-bold mb-4">📋 Attendance List</h4>
+
+                <div class="table-responsive">
+                    <table class="table table-hover text-center align-middle rounded-3 table-striped">
+                        <thead class="table-gradient">
+                            <tr>
+                                <th>👤 Student Name</th>
+                                <th>🆔 Registration No</th>
+                                <th>📅 Attendance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in students %}
+                                <tr>
+                                    <td class="fw-semibold">{{ student.name }}</td>
+                                    <td>{{ student.reg_no }}</td>
+                                    <td>
+                                        <select name="attendance_{{ student.reg_no }}" class="form-select shadow-sm border-primary">
+                                            <option value="Present" {% if student.attendance_status == 'Present' %}selected{% endif %}>✅ Present</option>
+                                            <option value="Absent" {% if student.attendance_status == 'Absent' %}selected{% endif %}>❌ Absent</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-danger fw-bold fs-5">
+                                        No students found for MCA S3.
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg mt-3 shadow-sm btn-hover">Submit Attendance</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- 🎨 Custom Styling -->
+<style>
+    body {
+        background: linear-gradient(to right, #e3f2fd, #ffffff);
+    }
+
+    .container {
+        max-width: 1000px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .table-gradient {
+        background: linear-gradient(to right, #007bff, #6610f2);
+        color: white;
+    }
+
+    .table th, .table td {
+        padding: 15px;
+        vertical-align: middle;
+        font-size: 1.1rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0, 123, 255, 0.1);
+        transition: background 0.3s ease-in-out;
+    }
+
+    .form-select, .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .form-select:focus, .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+    }
+
+    .btn-primary {
+        font-size: 1.1rem;
+        padding: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease-in-out;
+        border-radius: 10px;
+    }
+
+    .btn-primary:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .attendance-box {
+        border-radius: 20px;
+        background-color: #f9f9f9;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Hover effect for the submit button */
+    .btn-hover {
+        background-color: #007bff;
+        border: none;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-hover:hover {
+        background-color: #0056b3;
+        transform: scale(1.05);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    /* No Records Found Styling */
+    p.text-center.text-danger {
+        font-size: 1.2rem;
+    }
+</style>  
+
+{% endblock %}
